@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T1-PATIO</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--bg:#efede6;--ink:#2b2828;--mut:#6b6560;--g:linear-gradient(135deg,#ffd400,#e0a800)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.card{background:#fff;border-radius:24px;box-shadow:8px 8px 20px #cbd5e1,-6px -6px 16px #fff;padding:1rem}
+.btn{background:var(--g);color:#2b2828;border:0;border-radius:999px;font-weight:700;padding:.8rem 1.3rem;box-shadow:0 8px 18px rgba(224,168,0,.4);cursor:pointer;font-size:1rem}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5}
+.btn2{background:#fff;color:#334155;border:0;border-radius:999px;font-weight:700;padding:.7rem 1.1rem;box-shadow:4px 4px 10px #cbd5e1,-3px -3px 8px #fff;cursor:pointer}
+.btnG{background:#16a34a;color:#fff;border:0;border-radius:999px;font-weight:700;padding:.9rem 1.3rem;width:100%;font-size:1.05rem;cursor:pointer;box-shadow:0 8px 18px rgba(22,163,74,.3)}
+.btnR{background:#dc2626;color:#fff;border:0;border-radius:999px;font-weight:700;padding:.7rem 1.1rem;cursor:pointer}
+.inp{width:100%;border:0;background:#f1f5f9;border-radius:14px;padding:.8rem 1rem;font-size:1rem;box-shadow:inset 3px 3px 7px #d5dde8,inset -3px -3px 7px #fff;color:var(--ink)}
+.inp:focus{outline:2px solid #e0a800}
+label.l{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin:.7rem 0 .25rem .3rem}
+.bay{min-height:215px;height:100%;display:flex;flex-direction:column;gap:.45rem}
+.plano{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(min-width:768px){.plano{grid-template-columns:repeat(5,1fr)}.bp0D{grid-column:1;grid-row:2}.bp14{grid-column:4;grid-row:2}.bp10{grid-column:5;grid-row:2}.bp0A{grid-column:1;grid-row:3}}
+.marco{border:3px solid #94a3b8;border-radius:28px;padding:1rem;background:#f4f7fb}
+.chip{border:0;border-radius:999px;background:#fff;padding:.45rem .8rem;font-weight:800;color:#2b2828;cursor:pointer;box-shadow:3px 3px 8px #cbd5e1,-2px -2px 6px #fff;display:inline-flex;gap:.4rem;align-items:center}
+.bay.free{align-items:center;justify-content:center;background:#f0fdf4}
+.bay.down{border:3px solid #dc2626;background:#fef2f2}
+.bnum{font-size:2.8rem;font-weight:800;line-height:1;background:linear-gradient(135deg,#8a6a00,#d9a400);-webkit-background-clip:text;color:transparent}
+.bsub{font-size:.75rem;font-weight:700;color:var(--mut)}
+.pill{font-size:.72rem;font-weight:800;padding:.3rem .7rem;border-radius:999px;color:#fff}
+.bg-blue{background:#2b2828}.bg-red{background:#dc2626}
+.ing{font-size:.8rem;font-weight:600;color:#475569}
+.placa{background:#f1f5f9;border:0;border-radius:12px;font-size:1.5rem;font-weight:800;letter-spacing:.05em;padding:.35rem .7rem;cursor:pointer;text-align:left;color:#2b2828;box-shadow:inset 2px 2px 5px #d5dde8,inset -2px -2px 5px #fff}
+.tag{font-size:.68rem;font-weight:800;padding:.25rem .6rem;border-radius:999px;color:#fff;white-space:nowrap}
+.p1{background:#dc2626}.p2{background:#f97316}.p3{background:#94a3b8}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+#modal.on{display:flex}
+#mbox{background:#efede6;width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:1.1rem}
+@media(min-width:768px){#modal{align-items:center;padding:1rem}#mbox{border-radius:28px}}
+.opt{width:100%;text-align:left;border:0;border-radius:16px;padding:.85rem 1rem;background:#ecfdf5;border:2px solid #22c55e;font-weight:700;cursor:pointer;color:#14532d}
+.opt:disabled{background:#e2e8f0;border-color:#cbd5e1;color:#94a3b8;cursor:not-allowed}
+.opt small{display:block;font-weight:600}
+.rec{outline:3px solid #b58900}
+th{font-size:.72rem;color:var(--mut);text-align:left;padding:.5rem}td{padding:.55rem .5rem;border-top:1px solid #eef2f7;font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-weight:600;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+
+.hero{background:linear-gradient(135deg,#2b2828 0%,#3a3636 100%);color:#fff;position:relative;padding-bottom:1.6rem}
+.hicon{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#ffd400,#e0a800);display:flex;align-items:center;justify-content:center;flex:none}
+.hbadge{display:flex;gap:.6rem;align-items:center;margin:.9rem 0 0 auto;width:fit-content;background:#f5d800;color:#2b2828;border-radius:20px;padding:.5rem .9rem}
+.hbadge small{display:block;font-size:.62rem;font-weight:700;opacity:.95}.hbadge b{font-size:1.3rem}
+.hcheck{width:30px;height:30px;border-radius:50%;background:#2b2828;color:#f5d800;display:flex;align-items:center;justify-content:center;font-weight:900}
+.sheet{background:var(--bg);border-radius:32px 32px 0 0;margin-top:-22px;position:relative;padding-top:1rem;min-height:60vh}
+#menu{z-index:60}
+.bc{background:#fff;border-radius:18px;padding:.45rem .3rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center;box-shadow:0 4px 12px rgba(100,116,139,.18);border:2px solid transparent;min-width:0}
+.bc.free{border-color:#22c55e;background:linear-gradient(#f0fdf4,#fff)}.bc.occ{border-color:#f5d800}.bc.down{border-color:#ef4444;background:#fef2f2}
+.bn{width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #cbd5e1;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center;flex:none}
+.tk{width:100%;border-radius:12px;padding:.4rem .15rem;display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.tk svg{width:100%;max-width:58px;height:auto}
+.tk.free{background:#d1fae5;color:#16a34a}.tk.occ{background:#fff6bf;color:#8a6a00}.tk.down{background:#fecaca;color:#dc2626}
+.st{font-size:.56rem;font-weight:800;padding:.18rem .4rem;border-radius:999px;color:#fff;white-space:nowrap}
+.pl{font-size:.85rem;font-weight:800;border:0;background:none;color:#2b2828;cursor:pointer;padding:0}
+.sm{font-size:.62rem;font-weight:600;color:#475569;line-height:1.25}
+.fin{width:100%;border:0;border-radius:999px;background:var(--g);color:#2b2828;font-weight:800;font-size:.6rem;padding:.4rem .1rem;cursor:pointer;margin-top:auto}
+.side{display:grid;grid-template-columns:1fr minmax(18px,.4fr) 1fr;gap:.6rem;margin-top:.7rem}
+.side .col{display:flex;flex-direction:column;gap:.6rem}
+.road{border-radius:16px;background:linear-gradient(#e2e8f5,#d3dcee);position:relative;overflow:hidden}
+.road:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px dashed #fff}
+.bs{background:#fff;border-radius:18px;padding:.5rem .55rem;display:flex;flex-direction:column;gap:.25rem;border:2px solid transparent;box-shadow:0 4px 12px rgba(100,116,139,.18);flex:1}
+.bs.free{border-color:#22c55e;background:linear-gradient(#f0fdf4,#fff)}.bs.occ{border-color:#f5d800}.bs.down{border-color:#ef4444;background:#fef2f2}
+.bs .top{display:flex;align-items:center;gap:.4rem}.bs .nn{font-size:1.7rem;font-weight:800;line-height:1}
+.cola{border-radius:20px;background:linear-gradient(135deg,#ffd400,#e0a800);color:#2b2828;padding:.7rem .9rem;display:flex;align-items:center;gap:.7rem;margin-top:.8rem;overflow:hidden}
+.ct{border:0;background:#2b2828;color:#ffd400;border-radius:12px;padding:.3rem .4rem;display:flex;flex-direction:column;align-items:center;font-size:.6rem;font-weight:800;cursor:pointer}.ct svg{width:34px;height:auto}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.qc{display:flex;gap:.8rem;background:#fff;border-radius:18px;border-left:6px solid;padding:.8rem;box-shadow:0 4px 12px rgba(100,116,139,.18)}
+.qi{width:48px;height:48px;border-radius:14px;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.qi svg{width:32px;height:auto}
+.lb{font-size:.6rem;color:#64748b;font-weight:700}
+.bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -6px 20px rgba(100,116,139,.25);display:flex;justify-content:space-around;padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom));z-index:45}
+.bnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:.72rem;font-weight:700;color:#64748b;gap:2px;padding:.4rem .9rem;border-radius:16px;cursor:pointer}
+.bnav button.on{background:var(--g);color:#2b2828}
+@media(min-width:768px){.bnav{display:none}.pl{font-size:1.15rem}.sm{font-size:.8rem}.st{font-size:.7rem}.fin{font-size:.8rem}.tk svg{max-width:80px}.bn{width:42px;height:42px;font-size:1.5rem}}
+.tbtn{flex:1;border:1px solid #f5d800;background:rgba(245,216,0,.12);color:#ffd900;font-weight:800;border-radius:16px;padding:.65rem .3rem;cursor:pointer;font-size:.9rem}.tbtn:active{background:rgba(245,216,0,.35)}
+.text-blue-700{color:#8a6a00!important}
+</style></head>
+<body>
+<header class="hero"><div class="max-w-7xl mx-auto px-4 pt-5 relative">
+ <div class="flex items-start justify-between gap-3">
+  <button class="flex items-center gap-3 text-left" style="background:none;border:0;color:#fff;cursor:pointer" onclick="toggleMenu()">
+   <span class="hicon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2b2828" stroke-width="2" stroke-linejoin="round"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-7h10v7M7 17h10"/></svg></span>
+   <span><span class="block text-4xl font-extrabold leading-none">T1-PATIO</span></span></button>
+  <div id="clock" class="font-extrabold text-right" style="font-size:1.1rem;line-height:1.25;max-width:9rem"></div></div>
+ <div id="hbadge" class="hbadge"><span class="hcheck">✓</span><span><b style="font-size:1.5rem">UT ATENDIDAS #<span id="hn">0</span></b></span></div>
+ <div id="hturnos" class="flex gap-2 mt-3"><button class="tbtn" onclick="corte(1)">TURNO 1</button><button class="tbtn" onclick="corte(2)">TURNO 2</button><button class="tbtn" onclick="corte(3)">TURNO 3</button></div>
+ <div id="menu" class="card hidden absolute left-4 top-24 w-64 space-y-2" style="padding:.7rem">
+   <button class="btn2 w-full text-left" onclick="go('main')">PANTALLA PRINCIPAL</button>
+   <button class="btn2 w-full text-left" onclick="go('gate')">GATE HOUSE</button>
+   <button class="btn2 w-full text-left" onclick="go('gps')">GPS</button>
+   <button class="btn2 w-full text-left" onclick="go('stock')">STOCK</button>
+ </div></div></header>
+<div class="sheet"><main id="app" class="max-w-7xl mx-auto px-4 pb-28"></main></div>
+<nav id="bnav" class="bnav">
+<button data-v="main" onclick="go('main')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg>Inicio</button>
+<button data-v="gate" onclick="go('gate')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v17H6zM9 2h6v4H9zM9 11h6M9 15h6"/></svg>Gate House</button>
+<button data-v="gps" onclick="go('gps')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>GPS</button>
+<button data-v="stock" onclick="go('stock')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Stock</button></nav>
+<div id="modal" onclick="if(event.target===this)closeM()"><div id="mbox"></div></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),K='t1patio_v1';
+let S;try{S=JSON.parse(localStorage.getItem(K))||{u:[]}}catch(e){S={u:[]}}
+const save=()=>localStorage.setItem(K,JSON.stringify(S));
+const TIPOS=['CIRCUITO CERRADO','JUMBO','BI-TRAIL','PARIHUELERO','PLATAFORMA'];
+const CARGAS=['Verde 630','Ultra 650','Cusqueña 620','Misceláneos','Envase Filiado 650','Envase Filiado Litro','Sin Carga'];
+const DESCS=['Envases vacíos 6xx','Envases Vacíos 3xx','Envases MIX 6xx + 3xx','Producto Terminado','Fardos','Devolución','Sin Descarga'];
+const ENV=DESCS.slice(0,3),PT='Producto Terminado';
+const BAYS=[['0D','0','DELANTE'],['0A','0','ATRÁS'],['1','1',''],['2','2',''],['3','3',''],['4','4',''],['5','5',''],['10','10',''],['14','14','']];
+const p2=n=>String(n).padStart(2,'0');
+const hm=t=>{const d=new Date(t);return p2(d.getHours())+':'+p2(d.getMinutes())};
+const dm=t=>{const d=new Date(t);return p2(d.getDate())+'/'+p2(d.getMonth()+1)};
+const el=t=>{const m=Math.max(0,Math.floor((Date.now()-t)/60000)),h=Math.floor(m/60);return h?h+'h '+p2(m%60)+'min':m+'min'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pr=u=>u.tipo==='CIRCUITO CERRADO'?1:u.tipo==='JUMBO'?2:3;
+const get=id=>S.u.find(x=>x.id===id);
+const turno1=()=>S.u.filter(u=>{if(u.estado!=='ATENDIDO'||!u.fin)return false;const d=new Date(u.fin);return d.toDateString()===new Date().toDateString()&&d.getHours()>=7&&d.getHours()<15}).length;
+const today=u=>dm(u.ingreso)===dm(Date.now());
+const opts=(a,s,ph)=>(ph?`<option value="">${ph}</option>`:'')+a.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('');
+let V='main',MF=null,F={q:'',t:'',d:''},AM={};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function toggleMenu(){$('#menu').classList.toggle('hidden')}
+function go(v){V=v;$('#menu').classList.add('hidden');closeM();render();scrollTo(0,0)}
+function openM(f){MF=f;f();$('#modal').classList.add('on')}
+function closeM(){MF=null;$('#modal').classList.remove('on')}
+function copyNum(n){(navigator.clipboard?navigator.clipboard.writeText(n):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=n;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}).finally?.(()=>toast('Número copiado'));}
+const contact=u=>`<div class="card mt-3"><div class="text-xs font-bold text-slate-500">CONDUCTOR</div><div class="text-xl font-bold">${esc(u.cond)}</div>
+<div class="text-xs font-bold text-slate-500 mt-2">CELULAR</div><div class="text-3xl font-extrabold">${esc(u.cel)}</div>
+<div class="flex gap-2 mt-3"><a class="btn text-center flex-1" href="tel:${esc(u.cel)}">LLAMAR</a><button class="btn2 flex-1" onclick="copyNum('${esc(u.cel)}')">COPIAR NÚMERO</button></div></div>`;
+
+/* ---------- reglas de bahía ---------- */
+function why(u,m,k){
+ if(u.estado==='BAHIA'&&u.bay===k)return'La unidad ya está en esta bahía';
+ if(S.u.some(x=>x.estado==='BAHIA'&&x.bay===k))return'Bahía ocupada';
+ const op=m==='D'?u.desc:u.carga;
+ if(op==='Sin Descarga'||op==='Sin Carga')return'La unidad no tiene '+(m==='D'?'descarga':'carga');
+ if(k[0]==='0'&&(u.desc===PT||u.carga===PT))return'Producto Terminado no entra a bahía 0';
+ if(k==='1'){if(u.desc==='Fardos'||u.desc===PT)return'Fardos y Producto Terminado no entran a bahía 1';if(u.tipo==='PLATAFORMA')return'PLATAFORMA no entra a bahía 1'}
+ if(k==='2'&&(u.tipo==='BI-TRAIL'||u.tipo==='PLATAFORMA'))return u.tipo+' no entra a bahía 2';
+ if(k==='10'){if(u.tipo!=='PARIHUELERO')return'Solo PARIHUELERO';if(!(ENV.includes(op)||(m==='C'&&/Envase Filiado/.test(op))))return'Solo envases 6xx / 3xx'}
+ return''}
+function assign(id,k){const u=get(id);u.estado='BAHIA';u.bay=k;u.modo=AM.mode;u.bs='EN PROCESO';u.mot='';u.tBay=Date.now();if(AM.move)u.dDone=Date.now();save();closeM();render();toast('Unidad asignada a bahía '+k.replace('D','').replace('A',''))}
+function assignM(){
+ const u=get(AM.id);if(!u||(u.estado!=='COLA'&&!AM.move))return closeM();
+ let list=AM.mode==='D'?BAYS:BAYS.filter(b=>['2','3','4','5','10','14'].includes(b[0]));
+ list=list.map(b=>({b,r:why(u,AM.mode,b[0]),rec:u.tipo==='BI-TRAIL'&&b[0]==='14'}));
+ list.sort((a,c)=>(c.rec-a.rec)||((!a.r)-(!c.r)*1)*-1);
+ $('#mbox').innerHTML=`<div class="flex justify-between items-center"><div class="text-3xl font-extrabold text-blue-700">${esc(u.placa)}</div><button class="btn2" onclick="closeM()">✕</button></div>
+ <div class="text-sm font-semibold text-slate-600 mt-1">${u.tipo} · Ingreso ${dm(u.ingreso)} - ${hm(u.ingreso)} · <b>${AM.move?'PASAR A CARGA · lleva '+el(u.ingreso)+' en patio':'En cola hace '+el(u.ingreso)}</b></div>${contact(u)}
+ <div class="grid ${AM.move?'grid-cols-1':'grid-cols-2'} gap-3 mt-4">${AM.move?'':`<button class="${AM.mode==='D'?'btn':'btn2'}" onclick="AM.mode='D';assignM()">DESCARGA<br><small>${esc(u.desc)}</small></button>`}<button class="${AM.mode==='C'?'btn':'btn2'}" onclick="AM.mode='C';assignM()">CARGA<br><small>${esc(u.carga)}</small></button></div>
+ ${AM.mode?`<div class="space-y-2 mt-4">${list.map(({b,r,rec})=>`<button class="opt ${rec&&!r?'rec':''}" ${r?'disabled':''} onclick="assign('${u.id}','${b[0]}')">Bahía ${b[1]} ${b[2]} ${rec&&!r?'· RECOMENDADA':''}<small>${r||'Permitida'}</small></button>`).join('')}</div>`:'<div class="text-center text-slate-500 font-semibold mt-4">Elige DESCARGA o CARGA para ver las bahías</div>'}`}
+function openAssign(id){AM={id,mode:null};openM(assignM)}
+function moveCarga(id){AM={id,mode:'C',move:true};openM(assignM)}
+
+/* ---------- bahías ---------- */
+function finish(id){const u=get(id);u.estado='ATENDIDO';u.fin=Date.now();save();closeM();render();toast('Unidad finalizada')}
+function release(id){const u=get(id);u.estado='COLA';u.bay=null;u.bs=null;save();closeM();render();toast('Bahía liberada, unidad vuelve a cola')}
+function setBs(id,v){const u=get(id);u.bs=v;u.mot=v==='CAÍDA'?($('#mot')?.value||''):'';save();render();bayM(id)}
+function bayM(id){const u=get(id);if(!u||u.estado!=='BAHIA')return closeM();const c=u.bs==='CAÍDA';
+ $('#mbox').innerHTML=`<div class="flex justify-between items-center"><div><div class="text-xs font-bold text-slate-500">BAHÍA ${u.bay.replace('D',' DELANTE').replace('A',' ATRÁS')}</div><div class="text-3xl font-extrabold text-blue-700">${esc(u.placa)}</div></div><button class="btn2" onclick="closeM()">✕</button></div>
+ <div class="card mt-3 text-sm space-y-1"><div>1er REMOLQUE: <b>${esc(u.r1)||'—'}</b></div><div>2do REMOLQUE: <b>${esc(u.r2)||'—'}</b></div><div>TIPO: <b>${u.tipo}</b></div><div>DESCARGA: <b>${esc(u.desc)}</b></div><div>CARGA: <b>${esc(u.carga)}</b></div><div>FASE ACTUAL: <b>${u.modo==='D'?'DESCARGA':'CARGA'}</b>${u.dDone?' (descarga terminada '+hm(u.dDone)+')':''}</div><div>HORA INGRESO: <b>${dm(u.ingreso)} - ${hm(u.ingreso)}</b></div><div class="text-base">Lleva <b>${el(u.ingreso)}</b> en patio</div>
+ <div>ESTADO: <span class="pill ${c?'bg-red':'bg-blue'}">${u.bs}</span> ${c&&u.mot?'· '+esc(u.mot):''}</div></div>${contact(u)}
+ <div class="card mt-3">${c?`<button class="btn w-full" onclick="setBs('${u.id}','EN PROCESO')">VOLVER A EN PROCESO</button>`:`<input id="mot" class="inp" placeholder="Motivo (opcional): Sin montacarga, Malogró freno…"><button class="btnR w-full mt-2" onclick="setBs('${u.id}','CAÍDA')">CAMBIAR A CAÍDA</button>`}</div>
+ ${u.modo==='D'&&u.carga!=='Sin Carga'?`<button class="btn w-full mt-3" style="background:#f97316" onclick="moveCarga('${u.id}')">PASAR A CARGA (${esc(u.carga)})</button>`:''}<div class="grid grid-cols-2 gap-3 mt-3"><button class="btn" onclick="finish('${u.id}')">FINALIZAR</button><button class="btn2" onclick="release('${u.id}')">LIBERAR BAHÍA</button></div>`}
+function openBay(id){openM(()=>bayM(id))}
+const TRUCK='<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="3" y="5" width="34" height="23" rx="3"/><path d="M37 13h12l9 9v6H37z"/><circle cx="16" cy="32" r="5" fill="#fff"/><circle cx="47" cy="32" r="5" fill="#fff"/></svg>';
+const WARN='<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M32 4L50 36H14z"/><path d="M32 14v11M32 29v2"/></svg>';
+const QCOL=['','#dc2626','#f97316','#3f3b3b'];
+const bayInfo=k=>S.u.find(x=>x.estado==='BAHIA'&&x.bay===k);
+const bayLines=u=>`<div class="sm">Ing: ${hm(u.ingreso)} - Hace ${el(u.ingreso)} - ${u.bs}</div><button class="pl" onclick="openBay('${u.id}')">${esc(u.placa)}</button><div class="sm">${u.tipo}<br>${u.modo==='D'?'DESCARGA: '+esc(u.desc):'CARGA: '+esc(u.carga)}</div>${u.bs==='CAÍDA'&&u.mot?`<div class="sm" style="color:#dc2626;font-weight:700">${esc(u.mot)}</div>`:''}${u.modo==='D'&&u.carga!=='Sin Carga'?`<button class="fin" style="background:#f97316" onclick="moveCarga('${u.id}')">PASAR A CARGA</button>`:''}<button class="fin" ${u.modo==='D'&&u.carga!=='Sin Carga'?'style="margin-top:0"':''} onclick="finish('${u.id}')">FINALIZAR</button>`;
+function bayCard([k,n,sub]){const u=bayInfo(k);
+ if(!u)return`<div class="bc free"><div class="bn">${n}</div><div class="tk free">${TRUCK}<span class="st" style="background:#16a34a">✓ LIBRE</span></div></div>`;
+ const c=u.bs==='CAÍDA';
+ return`<div class="bc ${c?'down':'occ'}"><div class="bn">${n}</div><div class="tk ${c?'down':'occ'}">${c?WARN:TRUCK}<span class="st" style="background:${c?'#dc2626':'#2b2828'}">${c?'! CAÍDA':'● OCUPADA'}</span></div>${bayLines(u)}</div>`}
+function bayMini([k,n,sub]){const u=bayInfo(k),c=u&&u.bs==='CAÍDA';
+ return`<div class="bs ${!u?'free':c?'down':'occ'}"><div class="top"><span class="nn">${n}</span><span class="font-extrabold text-xs">${sub||'BAHÍA'}</span><span class="st" style="margin-left:auto;background:${!u?'#16a34a':c?'#dc2626':'#2b2828'}">${!u?'LIBRE':c?'CAÍDA':'OCUPADA'}</span></div>${u?bayLines(u):''}</div>`}
+
+/* ---------- cola ---------- */
+function queue(){return S.u.filter(u=>u.emitido&&u.estado==='COLA').sort((a,b)=>pr(a)-pr(b)||a.ingreso-b.ingreso)}
+const ptag=u=>{const p=pr(u);return`<span class="tag p${p}">${p===1?'P1 - CIRCUITO CERRADO':p===2?'P2 - JUMBO':'P3'}</span>`};
+function drawQ(){
+ const q=queue().filter(u=>u.placa.includes(F.q.toUpperCase())&&(!F.t||u.tipo===F.t)&&(!F.d||u.desc===F.d));
+ $('#qcount').textContent=q.length;
+ if(!q.length){$('#qlist').innerHTML='<div class="card text-center text-slate-500 font-semibold">No hay unidades en cola</div>';return}
+ $('#qlist').innerHTML=`<div class="hidden md:block card overflow-x-auto"><table class="w-full"><tr><th>PRIORIDAD</th><th>PLACA</th><th>TIPO</th><th>DESCARGA</th><th>CARGA</th><th>HORA INGRESO</th><th>TIEMPO EN COLA</th></tr>
+ ${q.map(u=>`<tr><td>${ptag(u)}</td><td><button class="placa" onclick="openAssign('${u.id}')">${esc(u.placa)}</button></td><td class="font-semibold">${u.tipo}</td><td>${esc(u.desc)}</td><td>${esc(u.carga)}</td><td>${dm(u.ingreso)} - ${hm(u.ingreso)}</td><td class="font-bold">Hace ${el(u.ingreso)}</td></tr>`).join('')}</table></div>
+ <div class="md:hidden space-y-3">${q.map(u=>`<div class="qc" style="border-left-color:${QCOL[pr(u)]}"><div class="qi" style="background:${QCOL[pr(u)]}">${TRUCK}</div><div class="min-w-0 flex-1"><div class="flex items-center gap-2 flex-wrap"><button class="placa" style="font-size:1.35rem" onclick="openAssign('${u.id}')">${esc(u.placa)}</button>${ptag(u)}</div><div class="text-xs font-bold text-slate-600">${u.tipo}</div><div class="grid grid-cols-3 gap-2 mt-2 text-xs"><div><div class="lb">DESCARGA</div><b>${esc(u.desc)}</b></div><div><div class="lb">CARGA</div><b>${esc(u.carga)}</b></div><div><div class="lb">HORA INGRESO</div><b>${dm(u.ingreso)} - ${hm(u.ingreso)}</b><div class="text-slate-500">Hace ${el(u.ingreso)}</div></div></div></div></div>`).join('')}</div>`}
+
+/* ---------- pantallas ---------- */
+function render(){const a=$('#app');$('#hbadge').style.display=V==='main'?'':'none';$('#hturnos').style.display=V==='main'?'':'none';$('#hn').textContent=S.u.filter(u=>u.estado==='ATENDIDO'&&u.fin&&dm(u.fin)===dm(Date.now())).length;document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===V));
+ if(V==='main'){
+  const at=S.u.filter(u=>u.estado==='ATENDIDO'&&dm(u.fin)===dm(Date.now())).sort((x,y)=>y.fin-x.fin),qn=queue(),bm=k=>BAYS.find(b=>b[0]===k);
+  a.innerHTML=`<div class="card" style="padding:.9rem .7rem"><div class="flex items-center justify-between flex-wrap gap-2 mb-3 px-1"><div class="font-extrabold text-lg">MAPA DEL PATIO</div><div class="flex gap-3 text-xs font-bold"><span><i class="dot" style="background:#22c55e"></i>LIBRE</span><span><i class="dot" style="background:#2b2828"></i>OCUPADA</span><span><i class="dot" style="background:#ef4444"></i>CAÍDA</span></div></div>
+  <div class="grid grid-cols-5 gap-2 md:gap-4">${['1','2','3','4','5'].map(k=>bayCard(bm(k))).join('')}</div>
+  <div class="side"><div class="col">${['0D','0A'].map(k=>bayMini(bm(k))).join('')}</div><div class="road"></div><div class="col">${['14','10'].map(k=>bayMini(bm(k))).join('')}</div></div>
+  <div class="cola"><div style="min-width:0"><div class="font-extrabold">COLA INTERNA</div><div class="text-xs" style="opacity:.9">${qn.length} unidades en fila</div></div><div class="flex items-center gap-1 ml-auto">${qn.slice(0,3).map((u,i)=>`${i?'<span>›</span>':''}<button class="ct" onclick="openAssign('${u.id}')">${TRUCK}<span>${esc(u.placa)}</span></button>`).join('')||'<span class="text-xs">Sin unidades</span>'}${qn.length>3?`<span class="text-xs font-bold">+${qn.length-3}</span>`:''}</div></div></div>
+  <h2 class="text-xl font-extrabold mt-6 mb-3 flex items-center gap-2"><span style="width:5px;height:26px;border-radius:4px;background:var(--g)"></span>UNIDADES EN COLA <span id="qcount" class="pill bg-blue"></span></h2>
+  <div class="card grid grid-cols-1 md:grid-cols-3 gap-3 mb-4"><input class="inp" placeholder="Buscar por PLACA" value="${esc(F.q)}" oninput="F.q=this.value;drawQ()"><select class="inp" onchange="F.t=this.value;drawQ()">${opts(TIPOS,F.t,'Todos los tipos')}</select><select class="inp" onchange="F.d=this.value;drawQ()">${opts(DESCS,F.d,'Toda descarga')}</select></div>
+  <div id="qlist"></div>
+  <h2 class="text-xl font-extrabold mt-8 mb-3">ATENDIDOS HOY</h2>
+  <div class="card">${at.length?at.map(u=>`<div class="flex justify-between py-2 border-b border-slate-100"><b>${esc(u.placa)}</b><span class="text-sm">${u.tipo} · Bahía ${u.bay.replace('D',' DELANTE').replace('A',' ATRÁS')}</span><span class="font-bold text-green-600">Fin ${hm(u.fin)}</span></div>`).join(''):'<div class="text-slate-500 font-semibold">Aún no hay unidades atendidas</div>'}</div>`;drawQ()}
+ else if(V==='gate')gateView(a);
+ else a.innerHTML=`<div class="card text-center mt-10 py-16"><div class="bnum" style="font-size:3rem">${V.toUpperCase()}</div><div class="text-slate-500 font-bold mt-2">En construcción</div></div>`}
+
+function estadoG(u){if(!u.emitido)return`<span class="tag p3">BORRADOR</span>`;
+ if(u.estado==='COLA')return`<span class="tag bg-blue">EN COLA</span>`;
+ if(u.estado==='ATENDIDO')return`<span class="tag" style="background:#16a34a">ATENDIDO ${hm(u.fin)}</span>`;
+ return u.bs==='CAÍDA'?`<span class="tag bg-red">CAÍDA · BAHÍA ${u.bay.replace('D',' DELANTE').replace('A',' ATRÁS')}</span>`:`<span class="tag" style="background:#b58900">EN BAHÍA ${u.bay.replace('D',' DELANTE').replace('A',' ATRÁS')}</span>`}
+function gateView(a){
+ const em=S.u.filter(u=>u.emitido&&today(u)).sort((x,y)=>y.ingreso-x.ingreso),dr=S.u.filter(u=>!u.emitido);
+ a.innerHTML=`<h2 class="text-2xl font-extrabold my-4">GATE HOUSE <span class="text-base text-slate-500">· ${dm(Date.now())}</span></h2>
+ <div class="card overflow-x-auto"><table class="w-full" style="min-width:820px"><tr><th>HORA</th><th>PLACA</th><th>TIPO</th><th>CARGA</th><th>DESCARGA</th><th>CONDUCTOR</th><th>CELULAR</th><th>TIEMPO</th><th>ESTADO</th></tr>
+ ${em.map(u=>`<tr style="${u.bs==='CAÍDA'&&u.estado==='BAHIA'?'background:#fef2f2':''}"><td>${hm(u.ingreso)}</td><td><b>${esc(u.placa)}</b></td><td>${u.tipo}</td><td>${esc(u.carga)}</td><td>${esc(u.desc)}</td><td>${esc(u.cond)}</td><td>${esc(u.cel)}</td><td>${u.estado==='ATENDIDO'?'Total '+el2(u):'Hace '+el(u.ingreso)}</td><td>${estadoG(u)}</td></tr>`).join('')||'<tr><td colspan="9" class="text-slate-500 font-semibold">Aún no hay unidades registradas hoy</td></tr>'}</table></div>
+ ${dr.length?`<h3 class="font-extrabold mt-6 mb-2">BORRADORES (no aparecen en la pantalla principal)</h3><div class="card">${dr.map(u=>`<div class="flex justify-between items-center py-2 border-b border-slate-100"><b>${esc(u.placa)||'(sin placa)'}</b><span class="text-sm">${u.tipo||''}</span><span><button class="btn2" onclick="openForm('${u.id}')">Editar</button> <button class="btnR" onclick="delDraft('${u.id}')">Borrar</button></span></div>`).join('')}</div>`:''}
+ <button class="btn w-full mt-6" style="font-size:1.3rem;padding:1.1rem" onclick="openForm()">+ AGREGAR</button>
+ <button class="btnG mt-4" onclick="wsp()">WSP - ENVIAR LISTA POR WSP</button>`}
+const el2=u=>{const m=Math.floor((u.fin-u.ingreso)/60000),h=Math.floor(m/60);return h?h+'h '+p2(m%60)+'min':m+'min'};
+function delDraft(id){S.u=S.u.filter(x=>x.id!==id);save();render()}
+
+/* ---------- formulario ---------- */
+function openForm(id){openM(()=>formM(id))}
+function formM(id){const u=id?get(id):{};const v=k=>esc(u[k]||'');
+ $('#mbox').innerHTML=`<div class="flex justify-between items-center"><div class="text-2xl font-extrabold">+ AGREGAR UNIDAD</div><button class="btn2" onclick="closeM();render()">✕</button></div>
+ <div class="text-xs font-bold text-slate-500 mt-2">DOC - FIT - INT (FOLIO)</div>
+ <div class="grid grid-cols-3 gap-2"><input id="f_doc" class="inp" placeholder="DOC" value="${v('doc')}"><input id="f_fit" class="inp" placeholder="FIT" value="${v('fit')}"><input id="f_int" class="inp" placeholder="INT" value="${v('int')}"></div>
+ <div class="grid grid-cols-2 gap-2"><div><label class="l">CD</label><input id="f_cd" class="inp" value="${v('cd')}"></div><div><label class="l">PROVEEDOR / PROV</label><input id="f_prov" class="inp" value="${v('prov')}"></div></div>
+ <label class="l">TIPO DE UNIDAD *</label><select id="f_tipo" class="inp">${opts(TIPOS,u.tipo,'Seleccionar…')}</select>
+ <label class="l">PLACA * (ABC-123)</label><input id="f_placa" class="inp" maxlength="7" style="text-transform:uppercase;font-weight:800;font-size:1.2rem" value="${v('placa')}" oninput="this.value=this.value.toUpperCase()">
+ <div class="grid grid-cols-2 gap-2"><div><label class="l">1er REMOLQUE (obligatorio si BI-TRAIL)</label><input id="f_r1" class="inp" maxlength="7" value="${v('r1')}" oninput="this.value=this.value.toUpperCase()"></div><div><label class="l">2do REMOLQUE (obligatorio si BI-TRAIL)</label><input id="f_r2" class="inp" maxlength="7" value="${v('r2')}" oninput="this.value=this.value.toUpperCase()"></div></div>
+ <label class="l">CARGA (tipo de carga)</label><select id="f_carga" class="inp">${opts(CARGAS,u.carga||'Sin Carga')}</select>
+ <label class="l">DESCARGA (tipo de descarga)</label><select id="f_desc" class="inp">${opts(DESCS,u.desc||'Sin Descarga')}</select>
+ <label class="l">CONDUCTOR *</label><input id="f_cond" class="inp" value="${v('cond')}">
+ <label class="l">CELULAR * (9 dígitos)</label><input id="f_cel" class="inp" inputmode="numeric" maxlength="9" value="${v('cel')}" oninput="this.value=this.value.replace(/\\D/g,'')">
+ <div class="text-xs text-slate-500 font-semibold mt-3">HORA INGRESO: se registra automáticamente al presionar EMITIR.</div>
+ <div id="ferr" class="text-red-600 font-bold mt-2"></div>
+ <button class="btn w-full mt-3" style="font-size:1.2rem" onclick="emit('${id||''}')">+ EMITIR</button>
+ <button class="btn2 w-full mt-3" onclick="emit('${id||''}',true)">Guardar borrador</button>`}
+function emit(id,draft){
+ const g=k=>$('#f_'+k).value.trim(),d={doc:g('doc'),fit:g('fit'),int:g('int'),cd:g('cd'),prov:g('prov'),tipo:g('tipo'),placa:g('placa').toUpperCase(),r1:g('r1').toUpperCase(),r2:g('r2').toUpperCase(),carga:g('carga'),desc:g('desc'),cond:g('cond'),cel:g('cel')};
+ const err=m=>{$('#ferr').textContent=m};
+ if(draft){if(!d.placa&&!d.cond)return err('Escribe al menos placa o conductor');}
+ else{
+  const re=/^[A-Z0-9]{3}-\d{3}$/;
+  if(!d.tipo)return err('Elige el TIPO DE UNIDAD');
+  if(!re.test(d.placa))return err('PLACA con formato ABC-123');
+  if(S.u.some(x=>x.emitido&&x.estado!=='ATENDIDO'&&x.placa===d.placa&&x.id!==id))return err('Esa placa ya está en cola o en bahía');
+  if(d.tipo==='BI-TRAIL'&&(!re.test(d.r1)||!re.test(d.r2)))return err('BI-TRAIL requiere 1er y 2do remolque (ABC-123)');
+  if((d.r1&&!re.test(d.r1))||(d.r2&&!re.test(d.r2)))return err('Remolque con formato ABC-123');
+  if(!d.cond)return err('Escribe el nombre del CONDUCTOR');
+  if(!/^\d{9}$/.test(d.cel))return err('CELULAR debe tener 9 dígitos');
+ }
+ let u=id?get(id):null;if(!u){u={id:'u'+Date.now()+Math.floor(Math.random()*999)};S.u.push(u)}
+ Object.assign(u,d);
+ if(draft){u.emitido=false}else{u.emitido=true;u.ingreso=Date.now();u.estado='COLA'}
+ save();render();toast(draft?'Borrador guardado':'Unidad emitida a UNIDADES EN COLA');
+ openForm();
+}
+function wsp(){
+ const l=S.u.filter(u=>u.emitido&&today(u)).sort((a,b)=>a.ingreso-b.ingreso);
+ if(!l.length)return toast('No hay unidades registradas hoy');
+ const e=u=>u.estado==='COLA'?'EN COLA':u.estado==='BAHIA'?(u.bs==='CAÍDA'?'CAÍDA ':'EN BAHÍA ')+u.bay.replace('D',' DELANTE').replace('A',' ATRÁS'):'ATENDIDO '+hm(u.fin);
+ const t='T1 - PATIO - GATE HOUSE - '+dm(Date.now())+'\n'+l.map((u,i)=>`${i+1}. PLACA ${u.placa} - ${u.tipo} - DESCARGA: ${u.desc} - CARGA: ${u.carga} - Ingreso ${hm(u.ingreso)} - Estado: ${e(u)}`).join('\n');
+ window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+}
+
+
+let CT='';
+function copyTxt(t){const ok=()=>toast('Mensaje copiado');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok).catch(()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();ok()})}
+function corte(n){
+ const now=Date.now(),b=S.u.filter(u=>u.estado==='BAHIA'),tot=S.u.filter(u=>u.estado==='ATENDIDO'&&u.fin&&dm(u.fin)===dm(now)).length;
+ CT=`*Corte Patio*\n*Turno ${n} - ${dm(now)} - ${hm(now)}*\nUT Atendidas: *${tot}*\nUT Despacho: *${b.filter(u=>u.modo==='C').length}*\nUT Recepción: *${b.filter(u=>u.modo==='D').length}*\nUT Cola: *${queue().length}*`;
+ openM(()=>{$('#mbox').innerHTML=`<div class="flex justify-between items-center"><div class="text-2xl font-extrabold">CORTE TURNO ${n}</div><button class="btn2" onclick="closeM()">✕</button></div><div class="card mt-3" style="white-space:pre-wrap;font-weight:600;font-size:1.05rem">${esc(CT)}</div><div class="grid grid-cols-2 gap-3 mt-3"><button class="btn2" onclick="copyTxt(CT)">COPIAR</button><button class="btnG" style="padding:.7rem" onclick="window.open('https://wa.me/?text='+encodeURIComponent(CT),'_blank')">ENVIAR POR WSP</button></div>`})}
+/* ---------- reloj y actualización cada 60 s ---------- */
+function clock(){const d=new Date(),H=d.getHours(),M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];$('#clock').innerHTML='<span style="white-space:nowrap">'+d.getDate()+' '+M[d.getMonth()]+',</span> <span style="white-space:nowrap">'+p2(H%12||12)+':'+p2(d.getMinutes())+(H>=12?'pm':'am')+'</span>'}
+clock();setInterval(clock,1000);render();
+setInterval(()=>{clock();if(V==='main'||V==='gate')render();if(MF&&(AM.id||true)&&!document.querySelector('#f_placa'))MF()},60000);
+</script></body></html>
